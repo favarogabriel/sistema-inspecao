@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Inspeção</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="renderer.js" defer></script>
+</head>
+<body>
+
+    <section id="login-screen">
+        <div class="color-panel"></div>
+        <div class="form-panel">
+            <h1>Bem-Vindo</h1>
+            <input type="text" placeholder="Usuário">
+            <input type="password" placeholder="Senha">
+            <button id="login-button">Entrar</button>
+        </div>
+    </section>
+
+    <section id="main-app-screen" style="display: none;">
+        <div class="main-container">
+            <div class="form-grid">
+                <label for="cell-input">Célula:</label>
+                <input type="text" id="cell-input">
+                
+                <label for="color-input">Cor:</label>
+                <input type="number" id="color-input">
+
+                <label for="collaborator-input">Colaborador:</label>
+                <input type="text" id="collaborator-input">
+
+                <label for="inspection-date-input">Data da Inspeção:</label>
+                <input type="date" id="inspection-date-input" readonly>
+
+                <label for="part-code-input">Código da Peça:</label>
+                <select id="part-code-input" disabled></select>
+
+                <label for="automaker-input">Montadora:</label>
+                <input type="text" id="automaker-input" readonly>
+
+                <label for="project-input">Projeto:</label>
+                <input type="text" id="project-input" readonly>
+            </div>
+
+            <div class="history-section">
+                <h2>Histórico de Defeitos</h2>
+                <table id="defects-table">
+                    <thead>
+                        <tr>
+                            <th>Cód. Defeito</th>
+                            <th>Nome Defeito</th>
+                            <th>Cód. Local</th>
+                            <th>Nome Local</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </div>
+
+            <div class="actions">
+                <button id="add-defect-button">Adicionar Novo Defeito</button>
+                <button id="submit-button" class="submit">Enviar Registro</button>
+            </div>
+        </div>
+    </section>
+
+    <div id="defect-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <h2>Adicionar Novo Defeito</h2>
+            <div class="modal-form">
+                <label for="defect-code-input">Código do Defeito:</label>
+                <input type="number" id="defect-code-input">
+                
+                <label for="defect-name-input">Nome do Defeito:</label>
+                <input type="text" id="defect-name-input">
+                
+                <label for="local-defect-code-input">Código Defeito Local:</label>
+                <input type="number" id="local-defect-code-input">
+                
+                <label for="local-defect-name-input">Nome Defeito Local:</label>
+                <input type="text" id="local-defect-name-input">
+            </div>
+            <div class="modal-actions">
+                <button id="cancel-defect-button">Cancelar</button>
+                <button id="register-defect-button" class="submit">Registrar</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
